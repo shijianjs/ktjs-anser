@@ -7,8 +7,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -73,7 +73,7 @@ internal class ConverterPage : DemoPage() {
             writeOutputs()
         }
 
-        val controls = row(useClasses, classesLabel, convert, reset)
+        val controls = Row.NAME { add(useClasses, classesLabel, convert, reset) }
 
         val section = SectionBlock.NAME { show() }
         binder.bind(section.heading) { it.demoHeading }
@@ -89,11 +89,11 @@ internal class ConverterPage : DemoPage() {
         binder.bind(sourceHeading) { it.sourceHeading }
 
         section.body.append(
-            exampleBox(null, inputLabel, input, controls, entries.root, plain.root),
+            ExampleBox.NAME { add(inputLabel, input, controls, entries.root, plain.root) },
             previewHeading,
-            exampleBox(null, preview),
+            ExampleBox.NAME { add(preview) },
             sourceHeading,
-            exampleBox(null, source),
+            ExampleBox.NAME { add(source) },
         )
 
         addSheet(OUTPUT_SHEET)
