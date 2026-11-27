@@ -14,9 +14,6 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
-import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
 import js.objects.unsafeJso
 import web.cssom.ClassName
 import web.cssom.FontFamily
@@ -29,6 +26,7 @@ import web.html.HTMLElement
 import web.html.HTMLPreElement
 import web.html.HtmlSource
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 /**
  * The one thing the wrapper exists for: ANSI text in, HTML / JSON / plain text out.
@@ -39,13 +37,13 @@ import web.html.HtmlTagName
  */
 internal class ConverterPage : DemoPage() {
 
-    private val input = createTextArea { value = SAMPLE }
+    private val input = VaadinTagName.textArea { value = SAMPLE }
 
-    private val useClasses = createSwitch { checked = false }
+    private val useClasses = VaadinTagName.switch { checked = false }
 
-    private val convert = createButton { }
+    private val convert = VaadinTagName.button { }
 
-    private val reset = createButton { }
+    private val reset = VaadinTagName.button { }
 
     private val preview: HTMLElement = HtmlTagName.pre { classList.add(OUTPUT) }
 
