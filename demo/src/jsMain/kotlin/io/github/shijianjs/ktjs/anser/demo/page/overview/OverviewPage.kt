@@ -1,6 +1,5 @@
 package io.github.shijianjs.ktjs.anser.demo.page.overview
 
-import io.github.shijianjs.ktjs.anser.demo.siteTexts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -26,6 +25,7 @@ import web.cssom.None
 import web.cssom.number
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.anser.demo.SiteTexts
 
 /**
  * Landing page: what the template is, and the three pages a derived project reads first.
@@ -65,7 +65,7 @@ internal class OverviewPage : DemoPage() {
             titleHeadingLevel = 4.0
             append(summary)
         }
-        siteTexts.bind(card) { cardTitle = it.pageTitles[id] ?: id }
+        SiteTexts.translations.bind(card) { cardTitle = it.pageTitles[id] ?: id }
         val link = HtmlTagName.a {
             href = "#/$id"
             classList.add(CARD_LINK)
