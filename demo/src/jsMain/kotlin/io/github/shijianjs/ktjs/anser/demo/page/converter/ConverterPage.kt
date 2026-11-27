@@ -2,20 +2,18 @@ package io.github.shijianjs.ktjs.anser.demo.page.converter
 
 import io.github.shijianjs.ktjs.anser.Anser
 import io.github.shijianjs.ktjs.anser.AnserOptions
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.ExampleBox
-import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
@@ -27,8 +25,8 @@ import web.cssom.pct
 import web.cssom.px
 import web.dom.clickEvent
 import web.events.addHandler
-import web.html.HTMLPreElement
 import web.html.HTMLElement
+import web.html.HTMLPreElement
 import web.html.HtmlSource
 import web.html.HtmlTagName
 
@@ -40,8 +38,6 @@ import web.html.HtmlTagName
  * `<vaadin-text-area>`; the output is the converted HTML next to the same markup as source.
  */
 internal class ConverterPage : DemoPage() {
-
-    private val binder = Binder(converterTexts)
 
     private val input = createTextArea { value = SAMPLE }
 
@@ -64,8 +60,6 @@ internal class ConverterPage : DemoPage() {
 
     private val classesLabel = HtmlTagName.label { }
 
-    private var current: ConverterTexts = english
-
     init {
         convert.clickEvent.addHandler { writeOutputs() }
         reset.clickEvent.addHandler {
@@ -76,17 +70,17 @@ internal class ConverterPage : DemoPage() {
         val controls = Row.NAME { add(useClasses, classesLabel, convert, reset) }
 
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.demoHeading }
-        binder.bind(section.hint) { it.demoHint }
-        binder.bind(inputLabel) { it.inputLabel }
-        binder.bind(classesLabel) { it.useClassesLabel }
-        binder.bind(convert) { it.convertLabel }
-        binder.bind(reset) { it.resetLabel }
+        converterTexts.bind(section.heading) { textContent = it.demoHeading }
+        converterTexts.bind(section.hint) { textContent = it.demoHint }
+        converterTexts.bind(inputLabel) { textContent = it.inputLabel }
+        converterTexts.bind(classesLabel) { textContent = it.useClassesLabel }
+        converterTexts.bind(convert) { textContent = it.convertLabel }
+        converterTexts.bind(reset) { textContent = it.resetLabel }
 
         val previewHeading = HtmlTagName.h3 { }
-        binder.bind(previewHeading) { it.previewHeading }
+        converterTexts.bind(previewHeading) { textContent = it.previewHeading }
         val sourceHeading = HtmlTagName.h3 { }
-        binder.bind(sourceHeading) { it.sourceHeading }
+        converterTexts.bind(sourceHeading) { textContent = it.sourceHeading }
 
         section.body.append(
             ExampleBox.NAME { add(inputLabel, input, controls, entries.root, plain.root) },
@@ -98,7 +92,13 @@ internal class ConverterPage : DemoPage() {
 
         addSheet(OUTPUT_SHEET)
         body.append(section.root)
-        writeOutputs()
+        // The first run happens here (bind runs its block once), and a switch runs it again, so the
+        // readouts are written in the language in force rather than in the one they were created in.
+        converterTexts {
+            setTitle(it.title)
+            setSummary(it.summary)
+            writeOutputs()
+        }
     }
 
     /**
@@ -114,16 +114,8 @@ internal class ConverterPage : DemoPage() {
 
         preview.innerHTML = HtmlSource(html)
         source.textContent = html
-        entries.set("${current.entriesPrefix}: ${json.size}")
-        plain.set("${current.plainPrefix}: ${Anser.ansiToText(text)}")
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        current = converterTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-        writeOutputs()
+        entries.set("${converterTexts.current.entriesPrefix}: ${json.size}")
+        plain.set("${converterTexts.current.plainPrefix}: ${Anser.ansiToText(text)}")
     }
 
     companion object : ConverterPageDefaultReference() {
@@ -138,6 +130,7 @@ internal class ConverterPage : DemoPage() {
                 "see \u001b[4mhttps://example.com/report\u001b[0m for the details"
 
         private val english: ConverterTexts = ConverterTexts(
+            i18nLang = Langs.EN,
             title = "Convert ANSI text",
             summary = "Every output on this page comes from the wrapper: `escapeForHtml`, `ansiToHtml`, " +
                 "`ansiToJson`, `ansiToText` and `linkify`.",
@@ -154,6 +147,7 @@ internal class ConverterPage : DemoPage() {
             plainPrefix = "Plain text",
         )
         private val chinese: ConverterTexts = ConverterTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "转换 ANSI 文本",
             summary = "这一页的每种输出都来自封装层：`escapeForHtml`、`ansiToHtml`、`ansiToJson`、`ansiToText` 与 `linkify`。",
             demoHeading = "一条流水线，三种输出",
@@ -167,10 +161,7 @@ internal class ConverterPage : DemoPage() {
             entriesPrefix = "JSON 条目数",
             plainPrefix = "纯文本",
         )
-        private val converterTexts: Translations<ConverterTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val converterTexts: Translations<ConverterTexts> = Translations(english, chinese)
 
         /** The converted output is code: monospace, wrapped, and it keeps the spaces anser produced. */
         private val OUTPUT: ClassName = ClassName("converter-output")

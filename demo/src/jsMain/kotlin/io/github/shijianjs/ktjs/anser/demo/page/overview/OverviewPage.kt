@@ -1,28 +1,26 @@
 package io.github.shijianjs.ktjs.anser.demo.page.overview
 
+import io.github.shijianjs.ktjs.anser.demo.siteTexts
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.ink
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.child
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.css.dsl.tag
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
 import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
-import io.github.shijianjs.ktjs.anser.demo.siteTexts
+import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.Color
-import web.cssom.CSSStyleSheet
 import web.cssom.Display
 import web.cssom.None
 import web.cssom.number
@@ -37,33 +35,37 @@ import web.html.HtmlTagName
  */
 internal class OverviewPage : DemoPage() {
 
-    private val binder = Binder(overviewTexts)
-
     private val cards = mutableListOf<CardLink>()
 
     init {
         val what = SectionBlock.NAME { show() }
-        binder.bind(what.heading) { it.whatHeading }
-        what.body.append(binder.bind(paragraph()) { it.whatBody })
+        overviewTexts.bind(what.heading) { textContent = it.whatHeading }
+        what.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.whatBody })
 
         val start = SectionBlock.NAME { show() }
-        binder.bind(start.heading) { it.startHeading }
-        binder.bind(start.hint) { it.startHint }
+        overviewTexts.bind(start.heading) { textContent = it.startHeading }
+        overviewTexts.bind(start.hint) { textContent = it.startHint }
         start.body.append(Grid.NAME { show(240); add(*buildCards().toTypedArray()) })
 
         addSheet(CARD_SHEET)
         body.append(what.root, start.root)
+        overviewTexts {
+            setTitle(it.title)
+            setSummary(it.summary)
+        }
     }
 
     private fun buildCards(): List<HTMLElement> = listOf("converter", "api", "conventions").map { id ->
         val summary = HtmlTagName.div()
-        // The title comes from the frame's table after the first language is applied: one place names
-        // a page, and the card is another view of that name.
+        overviewTexts.bind(summary) { textContent = it.cardSummaries[id].orEmpty() }
+        // The title comes from the frame's table: one place names a page, and the card is another
+        // view of that name.
         val card = createCard {
             addTheme(CardVariants.elevated)
             titleHeadingLevel = 4.0
             append(summary)
         }
+        siteTexts.bind(card) { cardTitle = it.pageTitles[id] ?: id }
         val link = HtmlTagName.a {
             href = "#/$id"
             classList.add(CARD_LINK)
@@ -74,21 +76,9 @@ internal class OverviewPage : DemoPage() {
         link
     }
 
-    override fun applyTranslation(lang: Lang) {
-        val current = overviewTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-
-        val site = siteTexts[lang]
-        cards.forEach { entry ->
-            entry.card.cardTitle = site.pageTitles[entry.id] ?: entry.id
-            entry.summary.textContent = current.cardSummaries[entry.id].orEmpty()
-        }
-    }
-
     companion object : OverviewPageDefaultReference() {
         private val english: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.EN,
             title = "Overview",
             summary = "ANSI SGR escapes to HTML, JSON or plain text: a Kotlin/JS wrapper around anser.",
             whatHeading = "What this wrapper is",
@@ -107,6 +97,7 @@ internal class OverviewPage : DemoPage() {
             ),
         )
         private val chinese: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "概览",
             summary = "把 ANSI SGR 转义转成 HTML、JSON 或纯文本：围绕 anser 的 Kotlin/JS 封装。",
             whatHeading = "这个封装是什么",
@@ -121,10 +112,7 @@ internal class OverviewPage : DemoPage() {
                 "conventions" to "库和这个项目都遵守的规矩：一个包一个模块、不用 dynamic、样式表属于它的组件。",
             ),
         )
-        private val overviewTexts: Translations<OverviewTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val overviewTexts: Translations<OverviewTexts> = Translations(english, chinese)
         /** The class the cards are found by in tests; it carries no style of its own. */
         private val CARD_LINK: ClassName = ClassName("card-link")
 
