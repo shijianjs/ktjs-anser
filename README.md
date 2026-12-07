@@ -1,6 +1,6 @@
 # ktjs-anser
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-anser-logo.png" width="120" alt="ktjs-anser"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-anser-logo.svg" width="120" alt="ktjs-anser"></p>
 
 A Kotlin/JS wrapper for [`anser`](https://www.npmjs.com/package/anser): ANSI SGR escape sequences to
 HTML, JSON or plain text, with Kotlin types the compiler checks.

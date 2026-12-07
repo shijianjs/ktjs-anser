@@ -1,6 +1,6 @@
 # ktjs-anser
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-anser-logo.png" width="120" alt="ktjs-anser"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-anser-logo.svg" width="120" alt="ktjs-anser"></p>
 
 一个立刻能跑的 Kotlin/JS wrapper 项目：一个 Gradle 模块包装
 [`anser`](https://www.npmjs.com/package/anser)，加上 demo 页面、用
