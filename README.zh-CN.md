@@ -2,83 +2,49 @@
 
 <p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-anser-logo.svg" width="120" alt="ktjs-anser"></p>
 
-一个立刻能跑的 Kotlin/JS wrapper 项目：一个 Gradle 模块包装
-[`anser`](https://www.npmjs.com/package/anser)，加上 demo 页面、用
-[ktjs-docusaurus](https://github.com/shijianjs/ktjs-docusaurus) 构建的文档站，以及围绕它们的测试与发布
-流水线。
+[`anser`](https://www.npmjs.com/package/anser) 的 Kotlin/JS 封装：把 ANSI SGR 转义序列转成 HTML、
+JSON 或纯文本，所有类型都经过编译器检查。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-**[文档](https://shijianjs.github.io/ktjs-anser/)** ·
+**[文档](https://shijianjs.github.io/ktjs-anser/zh-Hans/)** ·
 **[在线演示](https://shijianjs.github.io/ktjs-anser/demo/)** ·
 **[API 文档](https://shijianjs.github.io/ktjs-anser/api/)**
 
-复制仓库、改名即可——这就是全部「初始化」。这里没有等着脚本替换的占位符，所以复制出来的副本直接
-`./gradlew build` 就能过。改名清单在文档里：
-[派生新项目](https://shijianjs.github.io/ktjs-anser/zh-Hans/guide/deriving-a-project)。
+```kotlin
+val html = Anser.ansiToHtml("\u001b[1;32mOK\u001b[0m 12 tests")
+// <span style="font-weight:bold;color:rgb(0, 187, 0);">OK</span> 12 tests
+```
 
 ## 模块
 
 | 模块 | npm 包 | wrapper 版本 |
 | --- | --- | --- |
-| [ktjs-anser](ktjs-anser/README.zh-CN.md) | `anser` | `25.3.5-kt.1` |
+| [ktjs-anser](ktjs-anser/README.zh-CN.md) | `anser` | `2.4.0-kt.1` |
 
-仓库按 npm 包（或一组共享上游版本与发版节奏的包）划分 `ktjs-anser-*` Gradle 模块。终端应用
-打包时本来就会摇树，把相关包合并到一个模块，比每个包各建一个模块更省发布额度和版本噪音。
+## 封装映射了什么
 
-## 版本约定
+| 上游 | Kotlin |
+| --- | --- |
+| `export = Anser`（一个类） | `Anser` 对象（静态方法）+ `AnserInstance`（实例方法） |
+| `ansiToHtml` / `ansiToJson` / `ansiToText` | 同名函数，返回值带类型 |
+| `escapeForHtml` / `linkify` | 同名函数，也有顶层函数形式 |
+| `AnserOptions`（`json`、`use_classes`、`remove_empty`） | `AnserOptions`，保留字段名 |
+| `AnserJsonEntry` | `AnserJsonEntry` |
+| `DecorationName` 联合类型 | `sealed external interface DecorationName` + `DecorationNames` |
 
-每个模块的版本为 `{上游 npm 版本}-kt.{修订号}`。上游 npm 版本只在根 [`package.json`](package.json)
-中声明；每个模块的修订号在 [`wrapper-revisions.properties`](wrapper-revisions.properties) 中维护。
-Gradle 从这两份文件推导基础版本和 `npm(...)` 依赖：
-
-- 只发布带 `-kt.N` 后缀的版本，不存在不带后缀的版本。
-- 工作树里的版本一律再带 `-SNAPSHOT`：推导出的是「下一个要发的版本」，Central 上还没有，开发构建不冒用它。
-  发布时才用 `-Pktjs.release=true` 去掉后缀。
-- 上游升级：改 `package.json` 里的版本，基础版本自动跟随，修订号保持不变。
-- 仅 wrapper 修复：只把对应模块的修订号加一（`kt.2`、`kt.3`……）。
-- 修订号按模块维护，只增不减，永不重置为 `kt.1`。发布时只发修订号变化的模块。
-
-## 环境要求
-
-- JDK 21 或更高（构建使用 Gradle 9.4.1）。
-- Node 与 npm 由 Kotlin Gradle 插件自动下载；`gradle.properties` 里的 `kotlin.js.yarn=false` 保证包管理器
-  是 npm。
-- 第一次跑浏览器测试时由 Playwright 下载 Chromium。
-
-## 构建与测试
+## 构建
 
 ```bash
-./gradlew build                    # 编译、Detekt、浏览器测试
-./gradlew :ktjs-anser:jsBrowserTest
-
-# demo 页面的端到端检查（Playwright，打打包产物）
-./gradlew :demo:e2eTest
-
-# 文档站：Kotlin 配置 + Markdown 页面，由 ktjs-docusaurus 构建
-./gradlew :docs:docusaurusBuild
-
-# GitHub Pages 站点（根目录是文档，demo 在 /demo/，API 文档在 /api/）
-./gradlew pagesSite
+./gradlew build                  # 模块 + 浏览器测试
+./gradlew :demo:e2eTest          # demo 的 Playwright 套件
+./gradlew :docs:docusaurusBuild  # 本站
+./gradlew pagesSite              # 文档 + demo + API，用于 GitHub Pages
 ```
 
-新增或升级 npm 依赖后，刷新共享锁文件：
+demo 与文档都支持中英切换；API 文档是已发布模块的 Dokka 输出。
 
-```bash
-./gradlew kotlinUpgradePackageLock
-```
+## 许可
 
-`docs` 模块同样是 Kotlin/JS 项目。三个 ktjs-docusaurus 版本都写在 `gradle/libs.versions.toml` 里：wrapper klib、
-Gradle 插件、以及首页分区用到的工具箱——那个项目的每个模块各自带 `-kt.N` 修订号。写 SNAPSHOT 时从
-`mavenLocal` 解析。工具箱的浏览器那一半不是独立的 Maven 产物，而是 kit klib 里的资源，由
-`extractKitBundle` 解到站点的 `static/ktjs-client/`。
-
-## 发布
-
-发布配置统一在根 [`build.gradle.kts`](build.gradle.kts) 里，对所有模块生效。`.github/workflows/release.yml`
-签名、按 Maven 坐标打包并注册到共享的 Maven Central hub，由 hub 合并成一次 deployment。派生项目如果不想
-发布，删掉那条工作流和发布块即可，其它部分不依赖它。
-
-## 许可证
-
-[MIT](LICENSE)
+MIT。anser 同样是 MIT，© 2012-25 Ionică Bizău —— 见
+[许可说明](https://shijianjs.github.io/ktjs-anser/zh-Hans/user-guide/licensing)。

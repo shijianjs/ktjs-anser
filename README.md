@@ -20,7 +20,7 @@ val html = Anser.ansiToHtml("\u001b[1;32mOK\u001b[0m 12 tests")
 
 | Module | npm package | Wrapper version |
 | --- | --- | --- |
-| [ktjs-anser](ktjs-anser/README.md) | `anser` | `2.3.5-kt.1` |
+| [ktjs-anser](ktjs-anser/README.md) | `anser` | `2.4.0-kt.1` |
 
 ## What the wrapper maps
 
@@ -48,4 +48,4 @@ output for the published module.
 ## Licence
 
 MIT. anser is MIT too, © 2012-25 Ionică Bizău — see
-[Licensing](https://shijianjs.github.io/ktjs-anser/guide/licensing).
+[Licensing](https://shijianjs.github.io/ktjs-anser/user-guide/licensing).

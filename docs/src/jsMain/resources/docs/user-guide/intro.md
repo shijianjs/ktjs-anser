@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: Introduction
 ---
@@ -41,7 +42,7 @@ can be edited freely.
 
 | Part | Role |
 | --- | --- |
-| `ktjs-anser` | the wrapper module: `anser` 2.3.5, one Gradle module, package `io.github.shijianjs.ktjs.anser` |
+| `ktjs-anser` | the wrapper module: `anser` 2.4.0, one Gradle module, package `io.github.shijianjs.ktjs.anser` |
 | `demo` | a runnable demo: an editable input, the option switch and the three outputs; published under `/demo/` |
 | `docs` | this site: typed configuration and sidebars, English and Chinese |
 | the rest | one `package.json` for npm versions, `-kt.N` module revisions, Detekt, browser tests, Pages workflow |
@@ -51,6 +52,6 @@ The API reference under `/api/` is Dokka output for the published module, produc
 
 ## Where to go next
 
-- [Getting started](guide/getting-started.md) — add the dependency, call the converter.
-- [Usage](guide/usage.md) — the options, the instance API and the decoration names.
-- [Licensing](guide/licensing.md) — the wrapper's MIT licence and anser's own.
+- [Getting started](getting-started.md) — add the dependency, call the converter.
+- [Usage](usage.md) — the options, the instance API and the decoration names.
+- [Licensing](licensing.md) — the wrapper's MIT licence and anser's own.

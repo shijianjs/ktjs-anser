@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: 介绍
 ---
@@ -39,7 +40,7 @@ flowchart LR
 
 | 部分 | 作用 |
 | --- | --- |
-| `ktjs-anser` | 封装模块：`anser` 2.3.5，一个 Gradle 模块，包名 `io.github.shijianjs.ktjs.anser` |
+| `ktjs-anser` | 封装模块：`anser` 2.4.0，一个 Gradle 模块，包名 `io.github.shijianjs.ktjs.anser` |
 | `demo` | 可运行的演示：可编辑输入、选项开关、三种输出；发布在 `/demo/` |
 | `docs` | 本站：类型化配置与侧边栏，中英双语 |
 | 其余 | 一份 `package.json` 管 npm 版本、`-kt.N` 模块修订号、Detekt、浏览器测试、Pages 工作流 |
@@ -48,6 +49,6 @@ flowchart LR
 
 ## 接下来
 
-- [快速开始](guide/getting-started.md) —— 加依赖，调用转换器。
-- [用法](guide/usage.md) —— 选项、实例 API 与装饰名。
-- [许可](guide/licensing.md) —— 本封装的 MIT 许可与 anser 自身的许可。
+- [快速开始](getting-started.md) —— 加依赖，调用转换器。
+- [用法](usage.md) —— 选项、实例 API 与装饰名。
+- [许可](licensing.md) —— 本封装的 MIT 许可与 anser 自身的许可。

@@ -3,7 +3,7 @@
 ## 来源与范围
 
 - 上游：[IonicaBizau/anser](https://github.com/IonicaBizau/anser)，本地副本 `S:\workspace\github\IonicaBizau\anser`
-- 版本：`anser` 2.3.5（`package.json`），类型文件 `lib/index.d.ts`
+- 版本：`anser` 2.4.0（`package.json`），类型文件 `lib/index.d.ts`
 - 核对日期：2026-11-22
 - 纳入统计：`lib/index.d.ts` 里的全部公开成员——类的静态方法、实例方法，以及导出的类型
 - 不纳入：`lib/` 内部实现（`ansi_parser.js` 等私有文件）、CLI（`bin/`）

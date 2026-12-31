@@ -1,29 +1,34 @@
-# ktjs-anser
+# ktjs-anser (module)
 
-[`anser`](https://www.npmjs.com/package/anser) 的 Kotlin/JS wrapper。它同时是
-[`ktjs-anser`](../README.zh-CN.md) 的示例模块：一个 npm 包、一个 Gradle 模块、一个 Kotlin 包。
-派生项目加第二个包时，照着它复制即可。
+[`anser`](https://www.npmjs.com/package/anser) 2.4.0 的 Kotlin/JS wrapper：把 ANSI SGR 转义序列转成
+HTML、JSON 或纯文本。
+
+一个 npm 包、一个 Gradle 模块、一个 Kotlin 包（`io.github.shijianjs.ktjs.anser`）。
 
 ## 安装
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-anser:25.3.5-kt.1")
+    implementation("io.github.shijianjs:ktjs-anser:2.4.0-kt.1")
 }
 ```
 
 ## 用法
 
 ```kotlin
-import io.github.shijianjs.ktjs.anser.core.createButton
+import io.github.shijianjs.ktjs.anser.Anser
 
-val button = createButton("Save") { disabled = true }
-button.onclick = { /* ... */ }
-document.body.append(button)
+val html = Anser.ansiToHtml("\u001b[1;32mOK\u001b[0m 12 tests")
+val json = Anser.ansiToJson("\u001b[1;32mOK\u001b[0m 12 tests")
+val text = Anser.ansiToText("\u001b[1;32mOK\u001b[0m 12 tests")
 ```
 
-`createButton` 会 import 上游模块，而这个 import 就是注册 `<vaadin-button>` 的动作。需要构造函数本身
-（例如用 `constructor()` 而不是工厂）时用 `registerButton()`。
+- anser 只导出一个类（`export = Anser`）；wrapper 把它拆成 `Anser` 对象（静态方法）与
+  `AnserInstance`（通过 `Anser.create()` 获取实例方法）。
+- 同样的转换也有顶层函数形式。
+- 处理不可信文本时，先转义、最后 linkify：
+  `Anser.linkify(Anser.ansiToHtml(Anser.escapeForHtml(input)))`。
+- `DecorationNames` 与 `AnserColorNames` 是 sealed 字面量类型，拼错就是编译错误。
 
 ## 构建与测试
 
@@ -36,3 +41,7 @@ document.body.append(button)
 ```bash
 ./gradlew kotlinUpgradePackageLock
 ```
+
+## 许可证
+
+MIT。上游 `anser` 同样是 MIT（Copyright (c) 2012-25 Ionică Bizău）。

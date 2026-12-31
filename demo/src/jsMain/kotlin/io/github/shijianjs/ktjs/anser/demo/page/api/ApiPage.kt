@@ -91,7 +91,7 @@ internal class ApiPage : DemoPage() {
             upstreamHeading = "upstream",
             kotlinHeading = "in Kotlin",
             rows = listOf(
-                "npm package" to "anser 2.3.5",
+                "npm package" to "anser 2.4.0",
                 "module shape" to "export = Anser → `Anser` object + `AnserInstance`",
                 "static methods" to "ansiToHtml / ansiToJson / ansiToText / escapeForHtml / linkify",
                 "instance extras" to "process / processChunk / processChunkJson / setupPalette",
@@ -110,7 +110,7 @@ internal class ApiPage : DemoPage() {
             upstreamHeading = "上游",
             kotlinHeading = "Kotlin 侧",
             rows = listOf(
-                "npm 包" to "anser 2.3.5",
+                "npm 包" to "anser 2.4.0",
                 "模块形态" to "export = Anser → `Anser` 对象 + `AnserInstance`",
                 "静态方法" to "ansiToHtml / ansiToJson / ansiToText / escapeForHtml / linkify",
                 "实例另有" to "process / processChunk / processChunkJson / setupPalette",

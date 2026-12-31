@@ -2,7 +2,7 @@
 
 ## 上游 API 覆盖
 
-把 anser 2.3.5 的全部公开声明（`lib/index.d.ts`）映射成 Kotlin 类型，并在浏览器里跑通。
+把 anser 2.4.0 的全部公开声明（`lib/index.d.ts`）映射成 Kotlin 类型，并在浏览器里跑通。
 
 - 总计：17
 - 已完成：17
@@ -21,7 +21,7 @@
 - [x] demo：overview / converter / api / conventions，中英双语
 - [x] docs：intro / getting-started / usage / licensing，中英双语，kit 首页五件套
 - [x] `pagesSite` 产站 + `gh-pages` 分支发布；Pages 工作流暂为手动（站内依赖 kit 的 SNAPSHOT，CI 解析不了）
-- [x] MIT 许可 + anser 的 MIT 声明（[guide/licensing](../docs/src/jsMain/resources/docs/guide/licensing.md)）
+- [x] MIT 许可 + anser 的 MIT 声明（[user-guide/licensing](../docs/src/jsMain/resources/docs/user-guide/licensing.md)）
 - [x] GitHub 仓库创建与首次推送（<https://github.com/shijianjs/ktjs-anser>）
 - [x] Pages：<https://shijianjs.github.io/ktjs-anser/>（legacy + `gh-pages`，文档根、`/demo/`、`/api/`、`/zh-Hans/` 均 200）
 
