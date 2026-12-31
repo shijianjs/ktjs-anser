@@ -56,6 +56,21 @@ class DemoPageTest {
     }
 
     @RetryingTest(maxAttempts = 2)
+    fun `the ANSI input fills the example box`(page: Page) {
+        openPage(page)
+        openRoute(page, "converter")
+
+        val inputBox = page.locator("#demo anser-converter-page vaadin-text-area").first().boundingBox()
+            ?: error("the input has no box")
+        val box = page.locator("#demo anser-converter-page vaadin-text-area").first()
+            .evaluate("(el) => el.parentElement.parentElement.getBoundingClientRect().width") as Number
+        assertTrue(
+            inputBox.width > box.toDouble() * 0.8,
+            "the ANSI input fills its container: ${inputBox.width} of $box",
+        )
+    }
+
+    @RetryingTest(maxAttempts = 2)
     fun `the mapped option reaches the package`(page: Page) {
         openPage(page)
         openRoute(page, "converter")

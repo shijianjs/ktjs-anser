@@ -20,10 +20,10 @@
 - [x] 模块 `ktjs-anser`：声明、测试、`wrapper-revisions.properties`
 - [x] demo：overview / converter / api / conventions，中英双语
 - [x] docs：intro / getting-started / usage / licensing，中英双语，kit 首页五件套
-- [x] `pagesSite` 产站 + `gh-pages` 分支发布；Pages 工作流暂为手动（站内依赖 kit 的 SNAPSHOT，CI 解析不了）
+- [x] `pagesSite` 产站，GitHub Pages 通过 Actions 工作流发布（`workflow_dispatch` 手动触发）
 - [x] MIT 许可 + anser 的 MIT 声明（[user-guide/licensing](../docs/src/jsMain/resources/docs/user-guide/licensing.md)）
 - [x] GitHub 仓库创建与首次推送（<https://github.com/shijianjs/ktjs-anser>）
-- [x] Pages：<https://shijianjs.github.io/ktjs-anser/>（legacy + `gh-pages`，文档根、`/demo/`、`/api/`、`/zh-Hans/` 均 200）
+- [x] Pages：<https://shijianjs.github.io/ktjs-anser/>（文档根、`/demo/`、`/api/`、`/zh-Hans/` 均 200）
 
 ### 注意事项
 

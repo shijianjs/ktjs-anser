@@ -10,6 +10,7 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
@@ -39,7 +40,10 @@ import io.github.shijianjs.ktjs.vaadin.VaadinTagName
  */
 internal class ConverterPage : DemoPage() {
 
-    private val input = VaadinTagName.textArea { value = SAMPLE }
+    private val input = VaadinTagName.textArea {
+        value = SAMPLE
+        inlineStyle.width = 100.pct
+    }
 
     private val useClasses = VaadinTagName.switch { checked = false }
 
